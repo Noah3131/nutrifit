@@ -1,0 +1,58 @@
+<% content_for :title, "Add New Food" %>
+
+<div class="nf-container">
+  <div class="nf-page-title">Add New Food</div>
+  <div class="nf-page-subtitle">Create a new food item for your nutrition library</div>
+
+  <div class="nf-card">
+    <%= form_with model: @food, local: true, class: "nf-form" do |form| %>
+      <% if @food.errors.any? %>
+        <div class="nf-flash nf-flash-alert">
+          <h3><%= pluralize(@food.errors.count, "error") %> prohibited this food from being saved:</h3>
+          <ul>
+            <% @food.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="nf-field">
+        <%= form.label :name, "Food Name *", class: "nf-label" %>
+        <%= form.text_field :name, class: "nf-input", required: true, placeholder: "e.g., Apple, Chicken Breast" %>
+      </div>
+
+      <div class="nf-field">
+        <%= form.label :calories, "Calories (per 100g) *", class: "nf-label" %>
+        <%= form.number_field :calories, class: "nf-input", step: 0.1, min: 0, required: true, placeholder: "e.g., 52" %>
+      </div>
+
+      <div class="nf-grid-2">
+        <div class="nf-field">
+          <%= form.label :protein, "Protein (g per 100g) *", class: "nf-label" %>
+          <%= form.number_field :protein, class: "nf-input", step: 0.1, min: 0, required: true, placeholder: "e.g., 0.3" %>
+        </div>
+
+        <div class="nf-field">
+          <%= form.label :fat, "Fat (g per 100g) *", class: "nf-label" %>
+          <%= form.number_field :fat, class: "nf-input", step: 0.1, min: 0, required: true, placeholder: "e.g., 0.2" %>
+        </div>
+
+        <div class="nf-field">
+          <%= form.label :carbs, "Carbs (g per 100g) *", class: "nf-label" %>
+          <%= form.number_field :carbs, class: "nf-input", step: 0.1, min: 0, required: true, placeholder: "e.g., 14" %>
+        </div>
+
+        <div class="nf-field">
+          <%= form.label :fiber, "Fiber (g per 100g)", class: "nf-label" %>
+          <%= form.number_field :fiber, class: "nf-input", step: 0.1, min: 0, placeholder: "e.g., 2.4" %>
+        </div>
+      </div>
+
+      <div class="nf-form-actions">
+        <%= link_to "Cancel", foods_path, class: "nf-btn nf-btn-ghost" %>
+        <%= form.submit "Create Food", class: "nf-btn nf-btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

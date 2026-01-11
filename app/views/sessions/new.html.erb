@@ -1,0 +1,25 @@
+<div class="nf-card" style="max-width: 420px; margin: 2.5rem auto 0;">
+  <div class="nf-card-header">
+    <div>
+      <div class="nf-card-title">Welcome back</div>
+      <div class="nf-card-subtitle">Log in to track your meals and workouts.</div>
+    </div>
+  </div>
+
+  <%= form_with url: login_path, method: :post, class: "nf-form" do %>
+    <div class="nf-field">
+      <label class="nf-label" for="email">Email</label>
+      <%= email_field_tag :email, params[:email], class: "nf-input", required: true %>
+    </div>
+
+    <div class="nf-field">
+      <label class="nf-label" for="password">Password</label>
+      <%= password_field_tag :password, nil, class: "nf-input", required: true %>
+    </div>
+
+    <div class="nf-form-actions">
+      <%= link_to "Create account", signup_path, class: "nf-btn nf-btn-ghost" %>
+      <%= submit_tag "Log in", class: "nf-btn nf-btn-primary" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,103 @@
+<div class="nf-card">
+  <div class="nf-card-header">
+    <div>
+      <div class="nf-card-title">Hi, <%= @user.name %></div>
+      <div class="nf-card-subtitle">
+        Today is <%= @today.strftime("%A, %d %B %Y") %>. Here’s your NutriFit summary.
+      </div>
+    </div>
+    <%= link_to "Log a meal", new_meal_path(date: @today), class: "nf-btn nf-btn-primary" %>
+  </div>
+
+  <div class="nf-metrics">
+    <div class="nf-metric">
+      <div class="nf-metric-label">Calories eaten</div>
+      <div class="nf-metric-value"><%= @total_calories %> kcal</div>
+    </div>
+    <div class="nf-metric">
+      <div class="nf-metric-label">Protein</div>
+      <div class="nf-metric-value"><%= @total_protein %> g</div>
+    </div>
+    <div class="nf-metric">
+      <div class="nf-metric-label">Carbs</div>
+      <div class="nf-metric-value"><%= @total_carbs %> g</div>
+    </div>
+    <div class="nf-metric">
+      <div class="nf-metric-label">Fat</div>
+      <div class="nf-metric-value"><%= @total_fat %> g</div>
+    </div>
+    <div class="nf-metric">
+      <div class="nf-metric-label">Calories burned</div>
+      <div class="nf-metric-value"><%= @calories_burned %> kcal</div>
+    </div>
+  </div>
+</div>
+
+<div class="nf-grid-2" style="margin-top: 1.25rem;">
+  <div class="nf-card">
+    <div class="nf-card-header">
+      <div class="nf-card-title">Recent meals</div>
+      <%= link_to "View all", meals_path, class: "nf-card-subtitle" %>
+    </div>
+    <% if @recent_meals.any? %>
+      <table class="nf-list">
+        <thead>
+          <tr>
+            <th>When</th>
+            <th>Food</th>
+            <th>Qty (g)</th>
+            <th>Calories</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @recent_meals.each do |meal| %>
+            <tr>
+              <td>
+                <span class="nf-badge nf-badge-blue"><%= meal.meal_type.capitalize %></span>
+                <span style="margin-left: 0.3rem; font-size: 0.8rem;"><%= meal.date.strftime("%Y-%m-%d") %></span>
+              </td>
+              <td><%= meal.food.name %></td>
+              <td><%= meal.quantity %></td>
+              <td><%= meal.total_calories %> kcal</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="nf-card-subtitle">No meals logged yet today.</p>
+    <% end %>
+  </div>
+
+  <div class="nf-card">
+    <div class="nf-card-header">
+      <div class="nf-card-title">Recent workouts</div>
+      <%= link_to "View all", workouts_path, class: "nf-card-subtitle" %>
+    </div>
+    <% if @recent_workouts.any? %>
+      <table class="nf-list">
+        <thead>
+          <tr>
+            <th>When</th>
+            <th>Exercise</th>
+            <th>Duration (min)</th>
+            <th>Calories</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @recent_workouts.each do |workout| %>
+            <tr>
+              <td>
+                <span class="nf-badge nf-badge-green"><%= workout.date.strftime("%Y-%m-%d") %></span>
+              </td>
+              <td><%= workout.exercise.name %></td>
+              <td><%= workout.duration %></td>
+              <td><%= workout.total_calories_burned %> kcal</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="nf-card-subtitle">No workouts logged yet.</p>
+    <% end %>
+  </div>
+</div>

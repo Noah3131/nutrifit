@@ -1,0 +1,41 @@
+<div class="nf-card">
+  <div class="nf-card-header">
+    <div>
+      <div class="nf-card-title">Exercise library</div>
+      <div class="nf-card-subtitle">
+        Store exercises with typical duration and calories burned.
+      </div>
+    </div>
+    <%= link_to "Add exercise", new_exercise_path, class: "nf-btn nf-btn-primary" %>
+  </div>
+
+  <% if @exercises && @exercises.any? %>
+    <table class="nf-list">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Duration (min)</th>
+          <th>Calories burned</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @exercises.each do |exercise| %>
+          <tr>
+            <td><%= exercise.name %></td>
+            <td><span class="nf-badge nf-badge-blue"><%= exercise.category.capitalize %></span></td>
+            <td><%= exercise.duration %></td>
+            <td><%= exercise.calories_burned %> kcal</td>
+            <td style="text-align: right;">
+              <%= link_to "Edit", edit_exercise_path(exercise), class: "nf-card-subtitle", style: "margin-right: 0.5rem;" %>
+              <%= button_to "Delete", exercise_path(exercise), method: :delete, data: { confirm: "Delete this exercise?" }, class: "nf-btn nf-btn-ghost" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="nf-card-subtitle">No exercises defined yet. Add some to start logging workouts.</p>
+  <% end %>
+</div>

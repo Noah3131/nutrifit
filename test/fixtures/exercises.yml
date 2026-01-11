@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  calories_burned: 1
+  duration: 1
+  category: MyString
+
+two:
+  name: MyString
+  calories_burned: 1
+  duration: 1
+  category: MyString

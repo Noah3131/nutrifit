@@ -1,0 +1,54 @@
+<% content_for :title, @food.name %>
+
+<div class="nf-container">
+  <div class="nf-card-header">
+    <div>
+      <div class="nf-card-title"><%= @food.name %></div>
+      <div class="nf-card-subtitle">Nutrition Information (per 100g)</div>
+    </div>
+    <div style="display: flex; gap: 0.5rem;">
+      <%= link_to "Edit", edit_food_path(@food), class: "nf-btn nf-btn-primary" %>
+      <%= link_to "Delete", food_path(@food), method: :delete, 
+          data: { confirm: "Are you sure? This will delete all meals using this food." }, 
+          class: "nf-btn nf-btn-ghost" %>
+    </div>
+  </div>
+
+  <div class="nf-card">
+    <div class="nf-metrics">
+      <div class="nf-metric">
+        <div class="nf-metric-label">Calories</div>
+        <div class="nf-metric-value"><%= @food.calories %> kcal</div>
+      </div>
+      
+      <div class="nf-metric">
+        <div class="nf-metric-label">Protein</div>
+        <div class="nf-metric-value"><%= @food.protein %> g</div>
+      </div>
+      
+      <div class="nf-metric">
+        <div class="nf-metric-label">Fat</div>
+        <div class="nf-metric-value"><%= @food.fat %> g</div>
+      </div>
+      
+      <div class="nf-metric">
+        <div class="nf-metric-label">Carbs</div>
+        <div class="nf-metric-value"><%= @food.carbs %> g</div>
+      </div>
+      
+      <% if @food.fiber.present? %>
+        <div class="nf-metric">
+          <div class="nf-metric-label">Fiber</div>
+          <div class="nf-metric-value"><%= @food.fiber %> g</div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <% if @food.meals.any? %>
+    <div class="nf-card">
+      <div class="nf-card-title">Used in <%= pluralize(@food.meals.count, 'meal') %></div>
+      <div class="nf-card-subtitle">This food is currently being used in meal logs. Deleting it will affect those meals.</div>
+    </div>
+  <% end %>
+</div>

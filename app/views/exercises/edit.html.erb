@@ -1,0 +1,56 @@
+<% content_for :title, "Edit Exercise" %>
+
+<div class="nf-container">
+  <div class="nf-page-title">Edit Exercise</div>
+  <div class="nf-page-subtitle">Update exercise information</div>
+
+  <div class="nf-card">
+    <%= form_with model: @exercise, local: true, class: "nf-form" do |form| %>
+      <% if @exercise.errors.any? %>
+        <div class="nf-flash nf-flash-alert">
+          <h3><%= pluralize(@exercise.errors.count, "error") %> prohibited this exercise from being saved:</h3>
+          <ul>
+            <% @exercise.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="nf-field">
+        <%= form.label :name, "Exercise Name *", class: "nf-label" %>
+        <%= form.text_field :name, class: "nf-input", required: true %>
+      </div>
+
+      <div class="nf-grid-2">
+        <div class="nf-field">
+          <%= form.label :category, "Category *", class: "nf-label" %>
+          <%= form.select :category, 
+              options_for_select([
+                ['Cardio', 'cardio'],
+                ['Strength', 'strength'],
+                ['Flexibility', 'flexibility'],
+                ['Balance', 'balance']
+              ], @exercise.category), 
+              {}, 
+              { class: "nf-select", required: true } %>
+        </div>
+
+        <div class="nf-field">
+          <%= form.label :duration, "Duration (minutes) *", class: "nf-label" %>
+          <%= form.number_field :duration, class: "nf-input", step: 1, min: 1, required: true %>
+        </div>
+
+        <div class="nf-field">
+          <%= form.label :calories_burned, "Calories Burned (for duration above) *", class: "nf-label" %>
+          <%= form.number_field :calories_burned, class: "nf-input", step: 0.1, min: 0, required: true %>
+        </div>
+      </div>
+
+      <div class="nf-form-actions">
+        <%= link_to "Cancel", @exercise, class: "nf-btn nf-btn-ghost" %>
+        <%= form.submit "Update Exercise", class: "nf-btn nf-btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

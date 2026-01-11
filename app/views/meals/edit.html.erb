@@ -1,0 +1,60 @@
+<% content_for :title, "Edit Meal" %>
+
+<div class="nf-container">
+  <div class="nf-page-title">Edit Meal</div>
+  <div class="nf-page-subtitle">Update meal information</div>
+
+  <div class="nf-card">
+    <%= form_with model: @meal, local: true, class: "nf-form" do |form| %>
+      <% if @meal.errors.any? %>
+        <div class="nf-flash nf-flash-alert">
+          <h3><%= pluralize(@meal.errors.count, "error") %> prohibited this meal from being saved:</h3>
+          <ul>
+            <% @meal.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="nf-field">
+        <%= form.label :date, "Date *", class: "nf-label" %>
+        <%= form.date_field :date, class: "nf-input", required: true %>
+      </div>
+
+      <div class="nf-field">
+        <%= form.label :meal_type, "Meal Type *", class: "nf-label" %>
+        <%= form.select :meal_type, 
+            options_for_select([
+              ['Breakfast', 'breakfast'],
+              ['Lunch', 'lunch'],
+              ['Dinner', 'dinner'],
+              ['Snack', 'snack']
+            ], @meal.meal_type), 
+            {}, 
+            { class: "nf-select", required: true } %>
+      </div>
+
+      <div class="nf-field">
+        <%= form.label :food_id, "Food *", class: "nf-label" %>
+        <%= form.collection_select :food_id, Food.all.order(name: :asc), :id, :name, 
+            { prompt: "Select a food" }, 
+            { class: "nf-select", required: true } %>
+        <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">
+          Don't see your food? <%= link_to "Add a new food", new_food_path, target: "_blank", style: "color: #38bdf8;" %>
+        </div>
+      </div>
+
+      <div class="nf-field">
+        <%= form.label :quantity, "Quantity (grams) *", class: "nf-label" %>
+        <%= form.number_field :quantity, class: "nf-input", step: 0.1, min: 0.1, required: true, placeholder: "e.g., 150" %>
+        <div style="font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem;">Enter the amount in grams</div>
+      </div>
+
+      <div class="nf-form-actions">
+        <%= link_to "Cancel", meals_path, class: "nf-btn nf-btn-ghost" %>
+        <%= form.submit "Update Meal", class: "nf-btn nf-btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>

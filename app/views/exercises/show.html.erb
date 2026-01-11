@@ -1,0 +1,53 @@
+<% content_for :title, @exercise.name %>
+
+<div class="nf-container">
+  <div class="nf-card-header">
+    <div>
+      <div class="nf-card-title"><%= @exercise.name %></div>
+      <div class="nf-card-subtitle">Exercise Details</div>
+    </div>
+    <div style="display: flex; gap: 0.5rem;">
+      <%= link_to "Edit", edit_exercise_path(@exercise), class: "nf-btn nf-btn-primary" %>
+      <%= link_to "Delete", exercise_path(@exercise), method: :delete, 
+          data: { confirm: "Are you sure? This will delete all workouts using this exercise." }, 
+          class: "nf-btn nf-btn-ghost" %>
+    </div>
+  </div>
+
+  <div class="nf-card">
+    <div class="nf-metrics">
+      <div class="nf-metric">
+        <div class="nf-metric-label">Category</div>
+        <div class="nf-metric-value">
+          <span class="nf-badge nf-badge-<%= @exercise.category == 'cardio' ? 'rose' : @exercise.category == 'strength' ? 'blue' : 'green' %>">
+            <%= @exercise.category.capitalize %>
+          </span>
+        </div>
+      </div>
+      
+      <div class="nf-metric">
+        <div class="nf-metric-label">Duration</div>
+        <div class="nf-metric-value"><%= @exercise.duration %> minutes</div>
+      </div>
+      
+      <div class="nf-metric">
+        <div class="nf-metric-label">Calories Burned</div>
+        <div class="nf-metric-value"><%= @exercise.calories_burned %> kcal</div>
+      </div>
+      
+      <div class="nf-metric">
+        <div class="nf-metric-label">Per Minute</div>
+        <div class="nf-metric-value">
+          <%= (@exercise.calories_burned / @exercise.duration).round(1) %> kcal/min
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <% if @exercise.workouts.any? %>
+    <div class="nf-card">
+      <div class="nf-card-title">Used in <%= pluralize(@exercise.workouts.count, 'workout') %></div>
+      <div class="nf-card-subtitle">This exercise is currently being used in workout logs. Deleting it will affect those workouts.</div>
+    </div>
+  <% end %>
+</div>

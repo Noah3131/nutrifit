@@ -1,0 +1,43 @@
+<div class="nf-card">
+  <div class="nf-card-header">
+    <div>
+      <div class="nf-card-title">Food library</div>
+      <div class="nf-card-subtitle">
+        Manage foods and their nutrition per 100 g.
+      </div>
+    </div>
+    <%= link_to "Add food", new_food_path, class: "nf-btn nf-btn-primary" %>
+  </div>
+
+  <% if @foods && @foods.any? %>
+    <table class="nf-list">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Calories</th>
+          <th>Protein (g)</th>
+          <th>Carbs (g)</th>
+          <th>Fat (g)</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @foods.each do |food| %>
+          <tr>
+            <td><%= food.name %></td>
+            <td><%= food.calories %></td>
+            <td><%= food.protein %></td>
+            <td><%= food.carbs %></td>
+            <td><%= food.fat %></td>
+            <td style="text-align: right;">
+              <%= link_to "Edit", edit_food_path(food), class: "nf-card-subtitle", style: "margin-right: 0.5rem;" %>
+              <%= button_to "Delete", food_path(food), method: :delete, data: { confirm: "Delete this food?" }, class: "nf-btn nf-btn-ghost" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="nf-card-subtitle">You don't have any foods yet. Add some to start logging meals.</p>
+  <% end %>
+</div>

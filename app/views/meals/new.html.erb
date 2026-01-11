@@ -1,0 +1,44 @@
+<div class="nf-card">
+  <div class="nf-card-header">
+    <div class="nf-card-title">Log a meal</div>
+    <div class="nf-card-subtitle">Select a food, amount, and meal type.</div>
+  </div>
+
+  <%= form_with model: @meal, class: "nf-form" do |f| %>
+    <% if @meal.errors.any? %>
+      <div class="nf-flash nf-flash-alert">
+        <strong><%= pluralize(@meal.errors.count, "error") %> prevented this meal from being saved:</strong>
+        <ul>
+          <% @meal.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="nf-field">
+      <label class="nf-label">Date</label>
+      <%= f.date_field :date, class: "nf-input", required: true %>
+    </div>
+
+    <div class="nf-field">
+      <label class="nf-label">Meal type</label>
+      <%= f.select :meal_type, [["Breakfast", "breakfast"], ["Lunch", "lunch"], ["Dinner", "dinner"], ["Snack", "snack"]], {}, class: "nf-select" %>
+    </div>
+
+    <div class="nf-field">
+      <label class="nf-label">Food</label>
+      <%= f.collection_select :food_id, @foods, :id, :name, {}, class: "nf-select" %>
+    </div>
+
+    <div class="nf-field">
+      <label class="nf-label">Quantity (g)</label>
+      <%= f.number_field :quantity, step: 1, min: 1, class: "nf-input", required: true %>
+    </div>
+
+    <div class="nf-form-actions">
+      <%= link_to "Back", meals_path(date: @meal.date), class: "nf-btn nf-btn-ghost" %>
+      <%= f.submit "Save meal", class: "nf-btn nf-btn-primary" %>
+    </div>
+  <% end %>
+</div>

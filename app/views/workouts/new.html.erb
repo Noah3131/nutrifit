@@ -1,0 +1,39 @@
+<div class="nf-card">
+  <div class="nf-card-header">
+    <div class="nf-card-title">Log a workout</div>
+    <div class="nf-card-subtitle">Choose an exercise and duration.</div>
+  </div>
+
+  <%= form_with model: @workout, class: "nf-form" do |f| %>
+    <% if @workout.errors.any? %>
+      <div class="nf-flash nf-flash-alert">
+        <strong><%= pluralize(@workout.errors.count, "error") %> prevented this workout from being saved:</strong>
+        <ul>
+          <% @workout.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="nf-field">
+      <label class="nf-label">Date</label>
+      <%= f.date_field :date, class: "nf-input", required: true %>
+    </div>
+
+    <div class="nf-field">
+      <label class="nf-label">Exercise</label>
+      <%= f.collection_select :exercise_id, @exercises, :id, :name, {}, class: "nf-select" %>
+    </div>
+
+    <div class="nf-field">
+      <label class="nf-label">Duration (minutes)</label>
+      <%= f.number_field :duration, step: 1, min: 1, class: "nf-input", required: true %>
+    </div>
+
+    <div class="nf-form-actions">
+      <%= link_to "Back", workouts_path(date: @workout.date), class: "nf-btn nf-btn-ghost" %>
+      <%= f.submit "Save workout", class: "nf-btn nf-btn-primary" %>
+    </div>
+  <% end %>
+</div>
